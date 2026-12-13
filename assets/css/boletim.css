@@ -1,0 +1,105 @@
+.boletim-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+    margin-top: 1rem;
+}
+
+@media print {
+    @page { size: A4 landscape; margin: 10mm; }
+    main.boletim {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+    .boletim .tabela-rolagem {
+        overflow: visible;
+    }
+    .boletim .tabela-boletim {
+        display: table;
+        table-layout: fixed;
+        width: 100%;
+        overflow: visible;
+        white-space: normal;
+    }
+    .boletim .tabela-boletim th,
+    .boletim .tabela-boletim td {
+        padding: 5px 6px;
+        overflow-wrap: anywhere;
+    }
+    .boletim .tabela-boletim thead {
+        display: table-header-group;
+    }
+    .boletim .tabela-boletim tr {
+        break-inside: avoid;
+    }
+    .boletim h2 {
+        break-after: avoid;
+    }
+}
+
+.janela-boletim:not([open]) {
+    display: none;
+}
+.janela-boletim {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(calc(100% - 20px), 1080px);
+    height: min(90dvh, 940px);
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--text);
+    box-shadow: 0 14px 46px rgba(21, 25, 32, .25);
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+.janela-boletim::backdrop {
+    background: rgba(20, 24, 31, .64);
+}
+.janela-boletim-cabecalho,
+.janela-boletim-controles,
+.janela-boletim-rodape {
+    padding: .65rem .85rem;
+}
+.janela-boletim-cabecalho,
+.janela-boletim-controles {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .4rem .7rem;
+    border-bottom: 1px solid var(--border);
+}
+.janela-boletim-cabecalho h2 {
+    font-size: 1.1rem;
+    line-height: 1.25;
+}
+.janela-boletim-controles p {
+    text-align: center;
+    font-size: .88rem;
+}
+.janela-boletim-controles button:disabled {
+    opacity: .5;
+    cursor: default;
+}
+.janela-boletim-pagina {
+    min-width: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: #e6e9ed;
+    padding: 8px;
+}
+.janela-boletim-pagina canvas:not([hidden]) {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    background: #fff;
+}
+.janela-boletim-rodape {
+    border-top: 1px solid var(--border);
+    font-size: .88rem;
+}

@@ -1,0 +1,217 @@
+.graficos {
+    max-width: 1240px;
+}
+.graficos h1 {
+    margin-bottom: .75rem;
+}
+.graficos h2 {
+    font-size: 1.15rem;
+    margin: 0 0 .45rem;
+}
+.graficos-acoes {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+    margin-bottom: 1.15rem;
+    color: var(--muted);
+}
+.graficos-acoes a {
+    font-weight: 650;
+}
+.graficos .graficos-filtros {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: end;
+    gap: .75rem;
+    margin-bottom: 1.25rem;
+}
+.graficos-botoes {
+    display: flex;
+    gap: .55rem;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+}
+.graficos .aviso {
+    width: 100%;
+    margin-top: .85rem;
+}
+.graficos-secao {
+    margin: 1.4rem 0;
+}
+.graficos-resumo {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .65rem;
+    margin-top: .75rem;
+}
+.graficos-resumo div,
+.graficos-figura {
+    padding: .85rem 1rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+.graficos-resumo div {
+    background: #f7f8fa;
+}
+.graficos-resumo dt,
+.graficos-contexto,
+.graficos-figura figcaption p,
+.graficos-sem-dados,
+.barras-nota,
+.barras-eixo,
+.barra small,
+.setor-percentual {
+    color: #4d5661;
+    font-size: .9rem;
+}
+.graficos-resumo dd {
+    margin: .25rem 0 0;
+    font-size: 1.35rem;
+    line-height: 1.2;
+    font-weight: 750;
+}
+.graficos-contexto {
+    margin-top: .7rem;
+}
+.graficos-setores {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .8rem;
+}
+.graficos-figura {
+    margin-left: 0;
+    margin-right: 0;
+}
+.setor-conteudo {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .9rem 1.2rem;
+    margin-top: .85rem;
+}
+.setor-pizza {
+    width: clamp(90px, 15vw, 142px);
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background: conic-gradient(var(--cor-1) 0 var(--parte), var(--cor-2) var(--parte) 100%);
+    flex: 0 0 auto;
+}
+.setor-legenda,
+.barras {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.setor-legenda {
+    display: grid;
+    gap: .65rem;
+}
+.setor-legenda li {
+    display: flex;
+    align-items: flex-start;
+    gap: .45rem;
+    font-size: .94rem;
+}
+.setor-amostra {
+    display: inline-block;
+    width: .7rem;
+    height: .7rem;
+    border-radius: 2px;
+    flex: 0 0 auto;
+    margin-top: .36rem;
+}
+.graficos-sem-dados {
+    padding: 1rem 0;
+}
+.barras-eixo {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    margin: .6rem 13rem .2rem 13rem;
+    font-variant-numeric: tabular-nums;
+}
+.barras-eixo-meta {
+    position: absolute;
+    left: var(--meta);
+    transform: translateX(-50%);
+}
+.barra {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr) 12rem;
+    align-items: center;
+    gap: .35rem 1rem;
+    padding: .65rem 0;
+    border-top: 1px solid var(--border);
+}
+.barra-titulo,
+.barra-numeros {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.barra small {
+    display: block;
+}
+.barra-trilho {
+    position: relative;
+    height: .65rem;
+    border-radius: 4px;
+    background: #e7ecf0;
+}
+.barra-trilho::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    bottom: -2px;
+    left: var(--meta);
+    border-left: 2px dashed #2f343b;
+    filter: drop-shadow(1px 0 #fff);
+}
+.barra-valor {
+    display: block;
+    height: 100%;
+    border-radius: 4px;
+    background: #195e52;
+}
+.barra-valor.abaixo {
+    background: #a63444;
+}
+
+@media (max-width: 900px) {
+    .graficos .graficos-filtros {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .barras-eixo {
+        margin-right: 9.5rem;
+        margin-left: 9.5rem;
+    }
+    .barra {
+        grid-template-columns: 8.5rem minmax(0, 1fr) 8.5rem;
+    }
+}
+@media (max-width: 640px) {
+    .graficos .graficos-filtros,
+    .graficos-resumo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .graficos-setores {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .barras-eixo {
+        margin-right: 0;
+        margin-left: 0;
+    }
+    .barra {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .barra-numeros {
+        grid-column: 2;
+        grid-row: 1;
+        text-align: right;
+    }
+    .barra-trilho {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+}

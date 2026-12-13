@@ -1,0 +1,190 @@
+body > form.form-diario {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    max-width: 1020px;
+}
+.form-diario > a {
+    grid-column: 2 / -1;
+}
+.diario-contexto,
+.avaliacao-salvamento {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .55rem 1rem;
+}
+.diario-contexto {
+    margin-bottom: 1rem;
+}
+.diario-contexto p,
+.avaliacao-salvamento p {
+    color: #4d5562;
+}
+.painel-avaliacao {
+    width: min(94%, 2000px);
+    margin: 1rem auto 2rem;
+}
+.avaliacao-resumo {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .65rem;
+    margin-bottom: .7rem;
+}
+.avaliacao-resumo div,
+.avaliacao-filtros,
+.avaliacao-salvamento {
+    padding: .65rem .85rem;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #fff;
+}
+.avaliacao-resumo dt {
+    color: #4d5562;
+    font-size: .88rem;
+}
+.avaliacao-resumo dd {
+    margin: 0;
+    font-weight: 750;
+    font-size: 1.3rem;
+}
+.avaliacao-filtros:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+    align-items: end;
+    gap: .7rem;
+}
+.avaliacao-filtros :is(input, select) {
+    width: 100%;
+    min-height: 42px;
+    padding: .55rem;
+    border: 1px solid #cfd4da;
+    border-radius: 6px;
+    font: inherit;
+}
+.avaliacao-salvamento {
+    margin: .65rem 0;
+}
+.avaliacao-salvamento [data-erro="sim"] {
+    color: #8b2430;
+}
+.avaliacao-rolagem {
+    overflow: auto;
+    max-height: min(72vh, 710px);
+    margin-top: .7rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+table.avaliacao-tabela {
+    display: table;
+    width: 100%;
+    min-width: 1060px;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: visible;
+}
+.avaliacao-tabela th,
+.avaliacao-tabela td {
+    padding: .45rem .6rem;
+}
+.avaliacao-tabela thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    white-space: nowrap;
+}
+.avaliacao-tabela .avaliacao-aluno {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 12rem;
+    min-width: 12rem;
+    max-width: 12rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    border-right: 1px solid var(--border);
+}
+.avaliacao-tabela thead .avaliacao-aluno {
+    z-index: 3;
+}
+.avaliacao-tabela tbody .avaliacao-aluno {
+    background: #f8f6f6;
+    font-size: .94rem;
+    text-align: left;
+}
+.avaliacao-aluno small {
+    display: block;
+    color: #59636f;
+    font-weight: 400;
+}
+.avaliacao-tabela .campo-nota {
+    width: 4.4rem;
+}
+.avaliacao-tabela [data-campo="observacao"] {
+    width: 12rem;
+}
+.avaliacao-tabela .campo-nota[data-salvamento="pendente"] {
+    border-color: #9c661d;
+    background: #fff9e9;
+}
+.avaliacao-tabela .campo-nota[data-salvamento="erro"] {
+    border-color: #a03246;
+    background: #fff0f1;
+}
+.avaliacao-tabela tr[data-situacao="abaixo"] .media {
+    color: #8b2430;
+}
+.nota-aviso {
+    position: fixed;
+    z-index: 60;
+    max-width: min(300px, calc(100vw - 16px));
+    padding: .55rem .7rem;
+    border-radius: 6px;
+    background: #8e2938;
+    color: #fff;
+    font-size: .85rem;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .16);
+}
+.avaliacao-salvamento [hidden],
+.avaliacao-tabela tr[hidden] {
+    display: none !important;
+}
+@media (max-width: 700px) {
+    body > form.form-diario,
+    .avaliacao-filtros:not([hidden]) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .form-diario > a {
+        grid-column: 1;
+    }
+    .avaliacao-resumo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .avaliacao-tabela .avaliacao-aluno {
+        width: 8.8rem;
+        min-width: 8.8rem;
+        max-width: 8.8rem;
+    }
+}
+
+body > form.form-diario.diario-abertura-automatica {
+    grid-template-columns: auto minmax(0, 1fr);
+}
+.form-diario #abrir-diario[hidden] {
+    display: none;
+}
+.avaliacao-rolagem {
+    scroll-padding-inline-start: 12rem;
+    scroll-padding-block-start: 3rem;
+}
+@media (max-width: 700px) {
+    body > form.form-diario.diario-abertura-automatica {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .avaliacao-rolagem {
+        scroll-padding-inline-start: 8.8rem;
+    }
+}

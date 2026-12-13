@@ -1,0 +1,126 @@
+.importar {
+    max-width: 1120px;
+}
+.importar h1 {
+    margin-bottom: .75rem;
+}
+.importar-intro,
+.importar-dica {
+    color: #4d5562;
+}
+.importar-intro {
+    margin-bottom: 1rem;
+}
+.importar-dica {
+    margin-top: .6rem;
+    font-size: .9rem;
+}
+.importar-painel {
+    border: 1px solid #b9d9ca;
+    border-left: 4px solid #257056;
+    background: #f2f9f5;
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    margin: 1rem 0;
+}
+.importar-painel h2 {
+    font-size: 1.12rem;
+    line-height: 1.3;
+}
+.importar-falha {
+    display: flex;
+    align-items: flex-start;
+    gap: .8rem;
+    background: #fff4f5;
+    border-color: #edc9cf;
+    border-left-color: #a52f46;
+    color: #681c2a;
+}
+.importar-falha p {
+    margin-top: .3rem;
+}
+.importar .dz-aviso:not([hidden]) {
+    display: block;
+    padding: .6rem .75rem;
+    border: 1px solid #edc9cf;
+    border-left: 4px solid #a52f46;
+    border-radius: 7px;
+    background: #fff4f5;
+    color: #681c2a;
+}
+.importar-sinal {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 50%;
+    background: #a52f46;
+    color: #fff;
+    font-weight: 750;
+}
+.importar-resultado.com-avisos {
+    background: #fffbf0;
+    border-color: #ead9ad;
+    border-left-color: #9a651b;
+}
+.importar-totais {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .6rem;
+    margin: .85rem 0;
+}
+.importar-totais div {
+    background: white;
+    border: 1px solid #e4e6e9;
+    border-radius: 7px;
+    padding: .55rem .75rem;
+}
+.importar-totais dt {
+    color: #4d5562;
+    font-size: .9rem;
+}
+.importar-totais dd {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+.importar-resultado summary {
+    cursor: pointer;
+    font-weight: 650;
+}
+.importar-linhas {
+    list-style: none;
+    padding: 0;
+    margin-top: .55rem;
+    background: #fff;
+    border: 1px solid #e4e6e9;
+    border-radius: 7px;
+}
+.importar-linhas li {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: .25rem .75rem;
+    padding: .55rem .75rem;
+    overflow-wrap: anywhere;
+}
+.importar-linhas li + li {
+    border-top: 1px solid #e4e6e9;
+}
+@media (max-width: 600px) {
+    .importar-totais div { padding: .45rem; }
+    .importar-totais dt { font-size: .78rem; }
+    .importar-linhas li { grid-template-columns: 1fr; }
+}
+
+.importar-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .55rem 1rem;
+    margin-bottom: 1rem;
+}
+.importar-cabecalho .importar-intro {
+    margin: 0;
+}
